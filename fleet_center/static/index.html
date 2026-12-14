@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OriginBot 车队调度中心</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">OB</div>
+      <div class="brand-text">
+        <h1>OriginBot 车队调度中心</h1>
+        <p>Fleet Dispatch Center</p>
+      </div>
+    </div>
+    <div class="top-status">
+      <span id="system-status" class="pill pill-gray">连接中…</span>
+      <span id="graph-version" class="muted"></span>
+    </div>
+    <div class="top-actions">
+      <a class="btn btn-ghost" href="/roles" target="_blank" rel="noopener">调度角色</a>
+      <a class="btn btn-ghost" href="/layout" target="_blank" rel="noopener">布局配置</a>
+      <button id="btn-pause" class="btn btn-ghost">暂停调度</button>
+      <button id="btn-resume" class="btn btn-ghost">恢复调度</button>
+      <button id="btn-estop" class="btn btn-danger">紧急停止</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="panel map-panel">
+      <div class="panel-head">
+        <h2>现场地图</h2>
+        <div class="map-tools">
+          <span class="hint">滚轮缩放 · 拖动平移 · 双击复位</span>
+          <button id="btn-apply-map" class="btn btn-small btn-ghost"
+                  title="把当前中控地图包的 routes.json/stations.json 应用为调度路网；要求当前没有进行中的任务">更新调度路网</button>
+          <button id="btn-fit" class="btn btn-small btn-ghost">复位视图</button>
+        </div>
+      </div>
+      <div class="map-wrap">
+        <canvas id="map"></canvas>
+        <div class="map-empty" id="map-empty">等待调度数据…</div>
+      </div>
+      <div class="legend">
+        <span><i class="dot dot-robot"></i>小车</span>
+        <span><i class="dot dot-station"></i>站点</span>
+        <span><i class="dot dot-bay"></i>避让点</span>
+        <span><i class="dot dot-parking"></i>待命位</span>
+        <span><i class="line line-reserved"></i>已预约路段</span>
+        <span><i class="line line-task"></i>任务路径</span>
+        <span><i class="ring ring-permit"></i>许可边界</span>
+        <span><i class="dot dot-blocked"></i>异常/阻塞</span>
+      </div>
+    </section>
+
+    <aside class="side">
+      <section class="panel">
+        <div class="panel-head"><h2>创建配送任务</h2></div>
+        <div class="form">
+          <label>取餐点<select id="pickup"></select></label>
+          <label>送达点<select id="dropoff"></select></label>
+          <label>优先级
+            <select id="priority">
+              <option value="9">高</option>
+              <option value="5" selected>普通</option>
+              <option value="1">低</option>
+            </select>
+          </label>
+          <button id="btn-create" class="btn btn-primary btn-block">创建任务</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>任务</h2><span id="task-count" class="muted"></span></div>
+        <div id="task-list" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>小车</h2><span id="robot-count" class="muted"></span></div>
+        <div id="robot-list" class="list"></div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head"><h2>事件日志</h2></div>
+        <div id="event-log" class="log"></div>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js?v=20261202apply"></script>
+</body>
+</html>

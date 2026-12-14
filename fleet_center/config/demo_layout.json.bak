@@ -1,0 +1,105 @@
+{
+  "version": "demo-9x7",
+  "grid": {
+    "cols": 9,
+    "rows": 7,
+    "spacing_x": 2,
+    "spacing_y": 2,
+    "origin_x": 0,
+    "origin_y": 0
+  },
+  "stations": [
+    {
+      "name": "table1",
+      "display": "餐桌1",
+      "at": [
+        7,
+        0
+      ]
+    },
+    {
+      "name": "table2",
+      "display": "餐桌2",
+      "at": [
+        8,
+        3
+      ]
+    },
+    {
+      "name": "table3",
+      "display": "餐桌3",
+      "at": [
+        4,
+        6
+      ]
+    }
+  ],
+  "passing_bays": [
+    {
+      "at": [
+        4,
+        2
+      ]
+    },
+    {
+      "at": [
+        4,
+        4
+      ]
+    }
+  ],
+  "parking": [
+    {
+      "name": "p1",
+      "at": [
+        1,
+        1
+      ]
+    },
+    {
+      "name": "p2",
+      "at": [
+        7,
+        1
+      ]
+    },
+    {
+      "name": "p3",
+      "at": [
+        1,
+        5
+      ]
+    },
+    {
+      "name": "p4",
+      "at": [
+        7,
+        5
+      ]
+    }
+  ],
+  "robots": [
+    {
+      "id": "rb01",
+      "name": "小车01",
+      "home": "p1"
+    },
+    {
+      "id": "rb02",
+      "name": "小车02",
+      "home": "p1"
+    }
+  ],
+  "settings": {
+    "lookahead_nodes": 3,
+    "lease_sec": 10,
+    "heartbeat_timeout_sec": 6,
+    "blocked_fault_sec": 30,
+    "auto_load_sec": 4,
+    "min_battery_voltage": 11,
+    "fair_assignment": true,
+    "fairness_tolerance": 1,
+    "node_report_max_dist": 1,
+    "auto_yield_any_node": true
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "version": "demo-1",
+  "settings": {
+    "lookahead_nodes": 3,
+    "lease_sec": 10.0,
+    "heartbeat_timeout_sec": 6.0,
+    "blocked_fault_sec": 30.0,
+    "auto_load_sec": 6.0,
+    "fair_assignment": true,
+    "node_report_max_dist": 1.0
+  },
+  "map": {
+    "image": "",
+    "resolution": 0.05,
+    "origin": [0.0, 0.0]
+  },
+  "nodes": [
+    {"name": "n1",  "x": 0.0, "y": 0.0, "yaw": 0.0,  "type": "station", "station": "kitchen", "staging_node": "n2"},
+    {"name": "n2",  "x": 2.0, "y": 0.0, "yaw": 0.0},
+    {"name": "n3",  "x": 4.0, "y": 0.0, "yaw": 0.0},
+    {"name": "n4",  "x": 6.0, "y": 0.0, "yaw": 0.0},
+    {"name": "n5",  "x": 8.0, "y": 0.0, "yaw": 0.0,  "type": "station", "station": "table1", "staging_node": "n4"},
+
+    {"name": "n6",  "x": 0.0, "y": 2.0, "yaw": 0.0},
+    {"name": "n7",  "x": 2.0, "y": 2.0, "yaw": 0.0},
+    {"name": "n8",  "x": 4.0, "y": 2.0, "yaw": 0.0},
+    {"name": "n9",  "x": 6.0, "y": 2.0, "yaw": 0.0},
+    {"name": "n10", "x": 8.0, "y": 2.0, "yaw": 0.0},
+
+    {"name": "n11", "x": 0.0, "y": 4.0, "yaw": 0.0},
+    {"name": "n12", "x": 2.0, "y": 4.0, "yaw": 0.0},
+    {"name": "n13", "x": 4.0, "y": 4.0, "yaw": 0.0},
+    {"name": "n14", "x": 6.0, "y": 4.0, "yaw": 0.0},
+    {"name": "n15", "x": 8.0, "y": 4.0, "yaw": 0.0,  "type": "station", "station": "table2", "staging_node": "n14"},
+
+    {"name": "n16", "x": 0.0, "y": 6.0, "yaw": 0.0,  "type": "station", "station": "charger", "staging_node": "n17"},
+    {"name": "n17", "x": 2.0, "y": 6.0, "yaw": 0.0},
+    {"name": "n18", "x": 4.0, "y": 6.0, "yaw": 0.0},
+    {"name": "n19", "x": 6.0, "y": 6.0, "yaw": 0.0},
+    {"name": "n20", "x": 8.0, "y": 6.0, "yaw": 0.0},
+
+    {"name": "bay1", "x": 4.0, "y": 3.0, "yaw": 0.0, "type": "passing_bay"},
+
+    {"name": "p1", "x": 1.0, "y": 1.0, "yaw": 0.0, "type": "parking"},
+    {"name": "p2", "x": 7.0, "y": 1.0, "yaw": 0.0, "type": "parking"},
+    {"name": "p3", "x": 1.0, "y": 5.0, "yaw": 0.0, "type": "parking"}
+  ],
+  "edges": [
+    {"a": "n1",  "b": "n2"},
+    {"a": "n2",  "b": "n3"},
+    {"a": "n3",  "b": "n4"},
+    {"a": "n4",  "b": "n5"},
+
+    {"a": "n6",  "b": "n7"},
+    {"a": "n7",  "b": "n8"},
+    {"a": "n8",  "b": "n9"},
+    {"a": "n9",  "b": "n10"},
+
+    {"a": "n11", "b": "n12"},
+    {"a": "n12", "b": "n13"},
+    {"a": "n13", "b": "n14"},
+    {"a": "n14", "b": "n15"},
+
+    {"a": "n16", "b": "n17"},
+    {"a": "n17", "b": "n18"},
+    {"a": "n18", "b": "n19"},
+    {"a": "n19", "b": "n20"},
+
+    {"a": "n1",  "b": "n6"},
+    {"a": "n6",  "b": "n11"},
+    {"a": "n11", "b": "n16"},
+
+    {"a": "n2",  "b": "n7"},
+    {"a": "n7",  "b": "n12"},
+    {"a": "n12", "b": "n17"},
+
+    {"a": "n3",  "b": "n8"},
+    {"a": "n8",  "b": "bay1"},
+    {"a": "bay1", "b": "n13"},
+    {"a": "n13", "b": "n18"},
+
+    {"a": "n4",  "b": "n9"},
+    {"a": "n9",  "b": "n14"},
+    {"a": "n14", "b": "n19"},
+
+    {"a": "n5",  "b": "n10"},
+    {"a": "n10", "b": "n15"},
+    {"a": "n15", "b": "n20"},
+
+    {"a": "p1", "b": "n2", "via": [[1.5, 0.5]]},
+    {"a": "p2", "b": "n9", "via": [[6.5, 1.5]]},
+    {"a": "p3", "b": "n12", "via": [[1.5, 4.5]]}
+  ],
+  "stations": [
+    {"name": "kitchen", "display": "厨房",   "node": "n1",  "staging_node": "n2"},
+    {"name": "table1",  "display": "餐桌1",  "node": "n5",  "staging_node": "n4"},
+    {"name": "table2",  "display": "餐桌2",  "node": "n15", "staging_node": "n14"},
+    {"name": "charger", "display": "充电位", "node": "n16", "staging_node": "n17"}
+  ],
+  "robots": [
+    {"id": "rb01", "name": "小车01", "home": "p1"},
+    {"id": "rb02", "name": "小车02", "home": "p2"},
+    {"id": "rb03", "name": "小车03", "home": "p3"}
+  ]
+}

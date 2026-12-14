@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+*.pyc
+logs/
+config/state.json
+central_maps/

@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>布局配置 · OriginBot 车队调度中心</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/layout.css">
+</head>
+<body class="layout-page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">OB</div>
+      <div class="brand-text">
+        <h1>布局配置</h1>
+        <p>Fleet Layout Editor</p>
+      </div>
+    </div>
+    <div class="top-status">
+      <span id="save-state" class="pill pill-gray">加载中…</span>
+      <span id="path-info" class="muted path-info"></span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-reload" class="btn btn-ghost">重新加载</button>
+      <a class="btn btn-ghost" href="/">返回调度中心</a>
+      <button id="btn-validate" class="btn btn-ghost" disabled>验证</button>
+      <button id="btn-save" class="btn btn-primary" disabled>保存并生成</button>
+    </div>
+  </header>
+
+  <main class="config-main">
+    <div id="notice" class="notice hidden"></div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>格子与版本</h2>
+        <span class="hint">格点坐标从 0 开始，默认 x=列*间距，y=行*间距</span>
+      </div>
+      <div class="grid-form">
+        <label>版本 version
+          <input id="version" type="text" placeholder="demo-9x7">
+        </label>
+        <label>列数 cols
+          <input id="grid-cols" type="number" min="2" step="1">
+        </label>
+        <label>行数 rows
+          <input id="grid-rows" type="number" min="2" step="1">
+        </label>
+        <label>横向间距 x（米）
+          <input id="grid-sx" type="number" min="0.1" step="0.1">
+        </label>
+        <label>纵向间距 y（米）
+          <input id="grid-sy" type="number" min="0.1" step="0.1">
+        </label>
+        <label>原点 x（米）
+          <input id="grid-ox" type="number" step="0.1">
+        </label>
+        <label>原点 y（米）
+          <input id="grid-oy" type="number" step="0.1">
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>站点</h2>
+        <div class="panel-tools">
+          <span class="hint">厨房/餐桌/充电位都是站点；缓冲位留空自动选相邻格点</span>
+          <button class="btn btn-small btn-ghost" data-add="stations">+ 新增站点</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="config-table">
+          <thead>
+            <tr>
+              <th>内部名 name</th>
+              <th>显示名 display</th>
+              <th>位置</th>
+              <th>缓冲位 staging</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="stations-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>待命位</h2>
+        <div class="panel-tools">
+          <span class="hint">小车的 home 填这里的 name；改 name 后记得同步改小车 home</span>
+          <button class="btn btn-small btn-ghost" data-add="parking">+ 新增待命位</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="config-table">
+          <thead>
+            <tr>
+              <th>名称 name</th>
+              <th>位置</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="parking-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>避让点</h2>
+        <div class="panel-tools">
+          <span class="hint">绿色标记；让行优先级最高。没有避让位时，可在调度参数开启“全节点自动让行”</span>
+          <button class="btn btn-small btn-ghost" data-add="passing_bays">+ 新增避让点</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="config-table">
+          <thead>
+            <tr>
+              <th>名称（可选）</th>
+              <th>位置</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="bay-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>小车</h2>
+        <div class="panel-tools">
+          <span class="hint">ID 唯一；home 可以选待命位，也可以直接填节点名</span>
+          <button class="btn btn-small btn-ghost" data-add="robots">+ 新增小车</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="config-table">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>名称</th>
+              <th>待命位 home</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="robot-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>调度参数</h2>
+        <span class="hint">没写的参数会用生成器默认值</span>
+      </div>
+      <div class="grid-form">
+        <label class="check-line">
+          <input id="set-fair" type="checkbox">
+          公平派单 fair_assignment
+        </label>
+        <label class="check-line">
+          <input id="set-auto-yield" type="checkbox">
+          无避让位时全节点自动让行 auto_yield_any_node
+        </label>
+        <label>公平容差（派单次数）
+          <input id="set-fair-tolerance" type="number" min="0" step="1">
+        </label>
+        <label>自动装载秒数
+          <input id="set-auto-load" type="number" min="0" step="0.5">
+        </label>
+        <label>permit 租约秒数
+          <input id="set-lease" type="number" min="0.1" step="0.5">
+        </label>
+        <label>向前授权节点数
+          <input id="set-lookahead" type="number" min="1" step="1">
+        </label>
+        <label>心跳超时秒数
+          <input id="set-heartbeat" type="number" min="0.1" step="0.5">
+        </label>
+        <label>阻塞判故障秒数
+          <input id="set-blocked" type="number" min="0.1" step="0.5">
+        </label>
+        <label>位置上报最大距离（米）
+          <input id="set-node-dist" type="number" min="0.1" step="0.1">
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>验证结果</h2>
+        <span class="hint">保存前建议先点“验证”</span>
+      </div>
+      <pre id="summary" class="summary">点“验证”查看生成结果。</pre>
+    </section>
+
+    <p class="restart-note">
+      保存只会写入布局和生成的配置，<b>不会热更新正在运行的中控</b>。
+      关闭 Fleet Center 和模拟车窗口，重新运行 <code>start_demo.bat</code> 后生效。
+      布局文件上一版会备份为 <code>demo_layout.json.bak</code>。
+    </p>
+
+    <datalist id="parking-options"></datalist>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/layout.js?v=20261103fair1"></script>
+</body>
+</html>

@@ -1,0 +1,462 @@
+{
+  "version": "demo-9x7",
+  "settings": {
+    "lookahead_nodes": 3,
+    "lease_sec": 10.0,
+    "heartbeat_timeout_sec": 6.0,
+    "blocked_fault_sec": 30.0,
+    "auto_load_sec": 4.0,
+    "min_battery_voltage": 11.0,
+    "fair_assignment": true,
+    "fairness_tolerance": 1,
+    "node_report_max_dist": 1.0,
+    "auto_yield_any_node": true
+  },
+  "map": {
+    "image": "",
+    "resolution": 0.05,
+    "origin": [
+      0.0,
+      0.0
+    ]
+  },
+  "nodes": [
+    {
+      "name": "n1",
+      "x": 1.9486,
+      "y": 0.0469,
+      "yaw": 0.0,
+      "type": "waypoint"
+    },
+    {
+      "name": "n2",
+      "x": 0.4149,
+      "y": 0.0792,
+      "yaw": 3.1205,
+      "type": "waypoint"
+    },
+    {
+      "name": "n3",
+      "x": -0.8444,
+      "y": 0.1115,
+      "yaw": 3.1159,
+      "type": "waypoint"
+    },
+    {
+      "name": "n4",
+      "x": -1.4337,
+      "y": -0.4455,
+      "yaw": -2.3844,
+      "type": "waypoint"
+    },
+    {
+      "name": "n5",
+      "x": -1.4256,
+      "y": -0.9863,
+      "yaw": -1.5558,
+      "type": "waypoint"
+    },
+    {
+      "name": "n6",
+      "x": -1.4579,
+      "y": -1.4545,
+      "yaw": -1.6657,
+      "type": "waypoint"
+    },
+    {
+      "name": "n7",
+      "x": -1.5548,
+      "y": -2.851,
+      "yaw": 1.5292,
+      "type": "waypoint"
+    },
+    {
+      "name": "n8",
+      "x": -1.5628,
+      "y": -4.2717,
+      "yaw": -3.1416,
+      "type": "waypoint"
+    },
+    {
+      "name": "n9",
+      "x": -3.8876,
+      "y": -4.2798,
+      "yaw": -0.0571,
+      "type": "waypoint"
+    },
+    {
+      "name": "n10",
+      "x": -3.9118,
+      "y": -3.7551,
+      "yaw": -1.5708,
+      "type": "waypoint"
+    },
+    {
+      "name": "n11",
+      "x": -3.9764,
+      "y": -2.7218,
+      "yaw": -1.5153,
+      "type": "parking"
+    },
+    {
+      "name": "n15",
+      "x": -3.0481,
+      "y": -0.3486,
+      "yaw": -1.6092,
+      "type": "waypoint"
+    },
+    {
+      "name": "n16",
+      "x": -3.0804,
+      "y": -0.7441,
+      "yaw": -1.5708,
+      "type": "waypoint"
+    },
+    {
+      "name": "n17",
+      "x": -3.0804,
+      "y": -1.285,
+      "yaw": -1.5708,
+      "type": "waypoint"
+    },
+    {
+      "name": "n18",
+      "x": -3.0965,
+      "y": -1.7693,
+      "yaw": -1.5292,
+      "type": "waypoint"
+    },
+    {
+      "name": "n20",
+      "x": -1.8292,
+      "y": 0.0792,
+      "yaw": 3.1016,
+      "type": "waypoint"
+    },
+    {
+      "name": "n21",
+      "x": 2.752,
+      "y": 0.064,
+      "yaw": 3.118,
+      "type": "station",
+      "station": "1"
+    },
+    {
+      "name": "n22",
+      "x": 1.001,
+      "y": 0.08,
+      "yaw": 3.117,
+      "type": "station",
+      "station": "2"
+    },
+    {
+      "name": "n23",
+      "x": -0.283,
+      "y": 0.088,
+      "yaw": -3.107,
+      "type": "station",
+      "station": "3"
+    },
+    {
+      "name": "n24",
+      "x": -1.381,
+      "y": 0.08,
+      "yaw": 3.142,
+      "type": "station",
+      "station": "4"
+    },
+    {
+      "name": "n25",
+      "x": -2.309,
+      "y": 0.112,
+      "yaw": -3.096,
+      "type": "station",
+      "station": "5"
+    },
+    {
+      "name": "n27",
+      "x": -3.888,
+      "y": -0.793,
+      "yaw": -1.608,
+      "type": "station",
+      "station": "7"
+    },
+    {
+      "name": "n28",
+      "x": -3.928,
+      "y": -1.535,
+      "yaw": -1.571,
+      "type": "station",
+      "station": "8"
+    },
+    {
+      "name": "n29",
+      "x": -3.944,
+      "y": -2.229,
+      "yaw": -1.637,
+      "type": "station",
+      "station": "9"
+    },
+    {
+      "name": "n30",
+      "x": -3.952,
+      "y": -3.247,
+      "yaw": -1.571,
+      "type": "station",
+      "station": "10"
+    },
+    {
+      "name": "n31",
+      "x": -3.105,
+      "y": -4.272,
+      "yaw": 0.0,
+      "type": "station",
+      "station": "11"
+    },
+    {
+      "name": "n32",
+      "x": -1.563,
+      "y": -3.553,
+      "yaw": 1.571,
+      "type": "station",
+      "station": "12"
+    },
+    {
+      "name": "n33",
+      "x": -1.539,
+      "y": -2.237,
+      "yaw": 1.466,
+      "type": "station",
+      "station": "13"
+    },
+    {
+      "name": "n34",
+      "x": -3.12,
+      "y": -2.366,
+      "yaw": 1.523,
+      "type": "station",
+      "station": "14"
+    },
+    {
+      "name": "n35",
+      "x": -3.0222,
+      "y": 0.0694,
+      "yaw": 0.0,
+      "type": "waypoint"
+    },
+    {
+      "name": "n36",
+      "x": -3.8456,
+      "y": 0.0291,
+      "yaw": 1.5192,
+      "type": "waypoint"
+    }
+  ],
+  "edges": [
+    {
+      "a": "n21",
+      "b": "n1"
+    },
+    {
+      "a": "n1",
+      "b": "n22"
+    },
+    {
+      "a": "n22",
+      "b": "n2"
+    },
+    {
+      "a": "n23",
+      "b": "n2"
+    },
+    {
+      "a": "n23",
+      "b": "n3"
+    },
+    {
+      "a": "n3",
+      "b": "n24"
+    },
+    {
+      "a": "n24",
+      "b": "n4"
+    },
+    {
+      "a": "n24",
+      "b": "n20"
+    },
+    {
+      "a": "n20",
+      "b": "n25"
+    },
+    {
+      "a": "n16",
+      "b": "n15"
+    },
+    {
+      "a": "n16",
+      "b": "n17"
+    },
+    {
+      "a": "n17",
+      "b": "n18"
+    },
+    {
+      "a": "n27",
+      "b": "n28"
+    },
+    {
+      "a": "n28",
+      "b": "n29"
+    },
+    {
+      "a": "n29",
+      "b": "n11"
+    },
+    {
+      "a": "n11",
+      "b": "n30"
+    },
+    {
+      "a": "n30",
+      "b": "n10"
+    },
+    {
+      "a": "n10",
+      "b": "n9"
+    },
+    {
+      "a": "n9",
+      "b": "n31"
+    },
+    {
+      "a": "n31",
+      "b": "n8"
+    },
+    {
+      "a": "n8",
+      "b": "n32"
+    },
+    {
+      "a": "n32",
+      "b": "n7"
+    },
+    {
+      "a": "n7",
+      "b": "n33"
+    },
+    {
+      "a": "n33",
+      "b": "n6"
+    },
+    {
+      "a": "n6",
+      "b": "n5"
+    },
+    {
+      "a": "n5",
+      "b": "n4"
+    },
+    {
+      "a": "n34",
+      "b": "n18"
+    },
+    {
+      "a": "n27",
+      "b": "n36"
+    },
+    {
+      "a": "n36",
+      "b": "n35"
+    },
+    {
+      "a": "n35",
+      "b": "n15"
+    },
+    {
+      "a": "n35",
+      "b": "n25"
+    }
+  ],
+  "stations": [
+    {
+      "name": "1",
+      "node": "n21",
+      "display": "1"
+    },
+    {
+      "name": "2",
+      "node": "n22",
+      "display": "2"
+    },
+    {
+      "name": "3",
+      "node": "n23",
+      "display": "3"
+    },
+    {
+      "name": "4",
+      "node": "n24",
+      "display": "4"
+    },
+    {
+      "name": "5",
+      "node": "n25",
+      "display": "5"
+    },
+    {
+      "name": "7",
+      "node": "n27",
+      "display": "7"
+    },
+    {
+      "name": "8",
+      "node": "n28",
+      "display": "8"
+    },
+    {
+      "name": "9",
+      "node": "n29",
+      "display": "9"
+    },
+    {
+      "name": "10",
+      "node": "n30",
+      "display": "10"
+    },
+    {
+      "name": "11",
+      "node": "n31",
+      "display": "11"
+    },
+    {
+      "name": "12",
+      "node": "n32",
+      "display": "12"
+    },
+    {
+      "name": "13",
+      "node": "n33",
+      "display": "13"
+    },
+    {
+      "name": "14",
+      "node": "n34",
+      "display": "14"
+    }
+  ],
+  "robots": [
+    {
+      "id": "rb01",
+      "name": "小车01",
+      "home": "n31",
+      "home_label": "n31"
+    },
+    {
+      "id": "rb02",
+      "name": "小车02",
+      "home": "n33",
+      "home_label": "n33"
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+/* 布局配置页 */
+
+body.layout-page .topbar {
+  flex-wrap: wrap;
+}
+
+body.layout-page .top-status {
+  min-width: 240px;
+}
+
+body.layout-page .path-info {
+  max-width: 520px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.config-main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 16px;
+  display: grid;
+  gap: 14px;
+}
+
+.config-main .panel {
+  overflow: visible;
+}
+
+.panel-tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 12px;
+  padding: 14px;
+}
+
+.grid-form label {
+  display: grid;
+  gap: 5px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.grid-form label.check-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 22px;
+}
+
+.config-main input[type="text"],
+.config-main input[type="number"],
+.config-main select {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font: inherit;
+  color: var(--text);
+  background: #fff;
+}
+
+.config-main input:focus,
+.config-main select:focus {
+  outline: none;
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.config-main input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--blue);
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.config-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+}
+
+.config-table th {
+  text-align: left;
+  padding: 9px 12px;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  background: #f8fafc;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.config-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: middle;
+}
+
+.config-table tr:last-child td {
+  border-bottom: none;
+}
+
+.config-table td:last-child {
+  width: 68px;
+  text-align: right;
+}
+
+.config-table input[type="text"],
+.config-table input[type="number"],
+.config-table select {
+  padding: 6px 8px;
+  font-size: 13px;
+}
+
+.config-table input[data-field="name"],
+.config-table input[data-field="display"],
+.config-table input[data-field="id"],
+.config-table input[data-field="home"] {
+  min-width: 110px;
+}
+
+.pos-editor {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.pos-editor select {
+  width: 76px;
+  flex: 0 0 auto;
+}
+
+.pos-fields {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.pos-fields input {
+  width: 72px;
+}
+
+.pos-fields .sep {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pos-fields.hidden {
+  display: none;
+}
+
+.row-remove {
+  background: var(--red-soft);
+  color: var(--red);
+  border-color: transparent;
+}
+
+.row-remove:hover:not(:disabled) {
+  background: #fecaca;
+}
+
+.notice {
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  line-height: 1.6;
+  font-size: 13px;
+}
+
+.notice.info {
+  color: #1e40af;
+  background: var(--blue-soft);
+  border-color: #bfdbfe;
+}
+
+.notice.warn {
+  color: #92400e;
+  background: #fef3c7;
+  border-color: #fde68a;
+}
+
+.notice.error {
+  color: #991b1b;
+  background: var(--red-soft);
+  border-color: #fecaca;
+}
+
+.notice.success {
+  color: #166534;
+  background: var(--green-soft);
+  border-color: #bbf7d0;
+}
+
+.notice code {
+  font-size: 12px;
+  word-break: break-all;
+}
+
+.summary {
+  margin: 0;
+  padding: 14px;
+  min-height: 90px;
+  max-height: 420px;
+  overflow: auto;
+  background: #0f172a;
+  color: #dbeafe;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+
+.restart-note {
+  margin: 0 2px 24px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.restart-note code {
+  color: var(--text);
+}
+
+@media (max-width: 900px) {
+  body.layout-page .brand {
+    min-width: 0;
+  }
+
+  body.layout-page .path-info {
+    max-width: 100%;
+  }
+
+  .config-main {
+    padding: 10px;
+  }
+}

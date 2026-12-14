@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>调度角色 · OriginBot 车队调度中心</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/layout.css">
+  <link rel="stylesheet" href="/static/roles.css">
+</head>
+<body class="layout-page roles-page">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">OB</div>
+      <div class="brand-text">
+        <h1>调度角色</h1>
+        <p>Dispatch Roles</p>
+      </div>
+    </div>
+    <div class="top-status">
+      <span id="save-state" class="pill pill-gray">加载中…</span>
+      <span id="map-info" class="muted path-info"></span>
+    </div>
+    <div class="top-actions">
+      <button id="btn-reload" class="btn btn-ghost">重新加载</button>
+      <a class="btn btn-ghost" href="/">返回调度中心</a>
+      <button id="btn-save" class="btn btn-primary" disabled>保存并生效</button>
+    </div>
+  </header>
+
+  <main class="config-main">
+    <div id="notice" class="notice hidden"></div>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>当前调度地图</h2>
+        <span class="hint">基于小车上传并经“更新调度路网”应用的节点和站点</span>
+      </div>
+      <div class="roles-map-wrap">
+        <canvas id="preview"></canvas>
+      </div>
+      <div id="summary" class="roles-summary"></div>
+      <p class="restart-note roles-note">
+        保存会立即热重载调度，不需要重启中控，也不改动小车程序；
+        要求当前没有进行中的任务、在线小车处于待命/停止状态。
+        地图版本 <code>graph_version</code> 保持不变（必须与车端一致）。
+        重新上传地图并“更新调度路网”后，角色会按站点名/节点名保留。
+      </p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>站点角色</h2>
+        <span class="hint">厨房=取餐点，餐桌=送达点；留空表示未分配。任务表单仍会列出全部站点。</span>
+      </div>
+      <div class="table-wrap">
+        <table class="config-table roles-stations">
+          <thead>
+            <tr>
+              <th>站点 name</th>
+              <th>节点</th>
+              <th>显示名 display</th>
+              <th>角色</th>
+            </tr>
+          </thead>
+          <tbody id="station-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>节点类型</h2>
+        <span class="hint">停靠点=空闲待命/回位；避让点=挡路时让行。站点节点的类型固定为“站点”。</span>
+      </div>
+      <div class="table-wrap">
+        <table class="config-table roles-nodes">
+          <thead>
+            <tr>
+              <th>节点</th>
+              <th>坐标（米）</th>
+              <th>类型</th>
+            </tr>
+          </thead>
+          <tbody id="node-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <h2>小车待命位</h2>
+        <span class="hint">home 建议选“尽头”停靠点；通道节点（度≥2）容易挡住唯一路线。所有车都显示“位置未知”时先检查这里。</span>
+      </div>
+      <div class="table-wrap">
+        <table class="config-table roles-robots">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>名称</th>
+              <th>home 节点</th>
+            </tr>
+          </thead>
+          <tbody id="robot-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="/static/roles.js"></script>
+</body>
+</html>

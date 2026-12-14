@@ -1,0 +1,170 @@
+/* 调度角色页 */
+
+.roles-page .panel-head {
+  flex-wrap: wrap;
+}
+
+.roles-page .top-actions {
+  flex-shrink: 0;
+}
+
+.roles-map-wrap {
+  position: relative;
+  height: 420px;
+  min-height: 300px;
+  margin: 14px 14px 0;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 10px;
+  overflow: hidden;
+  background: #f8fafc;
+}
+
+.roles-map-wrap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 地图下方的统计卡片 */
+.roles-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(148px, 1fr));
+  gap: 10px;
+  padding: 14px;
+}
+
+.roles-summary .kv {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--line, #e2e8f0);
+  border-radius: 10px;
+  background: #f8fafc;
+}
+
+.roles-summary .kv span {
+  font-size: 11px;
+  color: var(--muted, #64748b);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roles-summary .kv b {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text, #0f172a);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roles-note {
+  margin: 0 16px 16px;
+}
+
+/* 三张配置表：固定列宽，避免最后一列被 layout.css 的
+   `.config-table td:last-child { width: 68px }`（布局编辑器的删除列）
+   误伤，导致下拉框被压窄/挤出面板。 */
+.roles-page .config-table {
+  table-layout: fixed;
+  min-width: 0;
+}
+
+.roles-page .config-table td:last-child,
+.roles-page .config-table th:last-child {
+  width: auto;
+  text-align: left;
+}
+
+.roles-page .config-table th {
+  white-space: normal;
+}
+
+.roles-stations th:nth-child(1),
+.roles-stations td:nth-child(1) {
+  width: 13%;
+}
+
+.roles-stations th:nth-child(2),
+.roles-stations td:nth-child(2) {
+  width: 13%;
+}
+
+.roles-stations th:nth-child(3),
+.roles-stations td:nth-child(3) {
+  width: 44%;
+}
+
+.roles-stations th:nth-child(4),
+.roles-stations td:nth-child(4) {
+  width: 30%;
+}
+
+.roles-nodes th:nth-child(1),
+.roles-nodes td:nth-child(1) {
+  width: 30%;
+}
+
+.roles-nodes th:nth-child(2),
+.roles-nodes td:nth-child(2) {
+  width: 24%;
+}
+
+.roles-nodes th:nth-child(3),
+.roles-nodes td:nth-child(3) {
+  width: 46%;
+}
+
+.roles-robots th:nth-child(1),
+.roles-robots td:nth-child(1) {
+  width: 16%;
+}
+
+.roles-robots th:nth-child(2),
+.roles-robots td:nth-child(2) {
+  width: 26%;
+}
+
+.roles-robots th:nth-child(3),
+.roles-robots td:nth-child(3) {
+  width: 58%;
+}
+
+.config-table td .muted {
+  margin-left: 4px;
+}
+
+.config-table .type-fixed {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 12px;
+}
+
+.config-table tr.station-row td {
+  background: #f8fbff;
+}
+
+@media (max-width: 900px) {
+  .roles-page .top-status {
+    min-width: 0;
+  }
+
+  .roles-map-wrap {
+    height: 300px;
+    margin: 10px 10px 0;
+  }
+
+  .roles-summary {
+    padding: 10px;
+  }
+
+  .roles-note {
+    margin: 0 12px 12px;
+  }
+}
